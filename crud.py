@@ -64,7 +64,7 @@ def exibir_dados_livro(livro):
 def pesquisar_livros():
     """Tem como finalidae buscar pelos titulos de livros contidos na lista"""
     while True:
-        pesquisa =input("Digite o titulo do livro que busca: ").strip().lower()
+        pesquisa = input("Digite o titulo do livro que busca: ").strip().lower()
         if not pesquisa:
             print("Digite um titulo para pesquisar.")
             continue
@@ -72,7 +72,9 @@ def pesquisar_livros():
         encontrados = [
             livro for livro in livros
             if pesquisa in livro["titulo"].lower()]
-
+            # Bug corrigido: a mensagem de livro não encontrado
+            # era exibida duas vezes por causa da duplicidade
+            # Correção: mantivemos apenas uma estrutura if/else
         if encontrados:
             for livro in encontrados: 
                 exibir_dados_livro(livro)
@@ -214,7 +216,7 @@ def editar_livro():
     """Permitir editar as informações de um livro cadastrado."""
     print("\n---EDITAR LIVRO---")
     print("1. Buscar livro pelo título")
-    print("2, Buscar livro pelo código")
+    print("2. Buscar livro pelo código")
 
     opcao = input("Escolha uma opção: ").strip()
 
