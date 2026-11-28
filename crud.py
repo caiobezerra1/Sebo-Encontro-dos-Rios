@@ -7,7 +7,7 @@ from utils import (
     validar_preco,
     validar_quantidade
 )
-from dados import livros, isbns_cadastrados
+from dados import livros, isbns_cadastrados, generos_validos
 from arquivo import salvar_livros
 
 def listar_acervo():
@@ -74,10 +74,10 @@ def pesquisar_livros():
         for livro in livros:
             if pesquisa in livro["titulo"].lower():
                 exibir_dados_livro(livro)
-            encontrados = True
+                encontrados = True
 
         if not encontrados:
-         print("Nenhum livro encontrado")
+            print("Nenhum livro encontrado")
 
         continuar = input("Deseja continuar?(S ou N): ").strip().lower()
         if continuar == "n":
@@ -208,7 +208,7 @@ def registrar_venda():
 
     print("Venda registrada!")
     print(f"Valor total da venda: R$ {total:.2f}")
-    print(f"Estoque de livros retantes: {livro_encontrado['quantidade']}")
+    print(f"Estoque de livros restantes: {livro_encontrado['quantidade']}")
 
 def editar_livro():
     """Permitir editar as informações de um livro cadastrado."""
@@ -365,3 +365,61 @@ def excluir_livro():
     else:
         print("Opção Inválida.")
         return
+
+def pouco_estoque():
+    """Tem como finalidade exibir livros que tem duas ou menos unidades"""
+
+    livros_pouco_estoque = [livro for livro in livros if livro["quantidade"]<=2]
+
+    if not livros_pouco_estoque:
+        print("Nenhum livro com pouco estoque")
+        return
+    print("\n---LIVROS COM POUCO ESTOQUE---")
+    for livro in livros_pouco_estoque:
+        print(f"Título: {livro['titulo']}")
+        print(f"Quantidade: {livro['quantidade']}")
+
+def relatorios():
+    """Permite a escolha de qual relatório consultar."""
+    while True:
+        print("\n---RELATÓRIOS---")
+        print("1. Livros com pouco estoque")
+        print("2. Quantidade de títulos por gênero")
+        print("3. Valor total do acervo")
+        print("4. Voltar ao menu principal")
+
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            pouco_estoque()
+
+        elif opcao == "2":
+            quantidade_por_genero()
+
+        elif opcao == "3":
+            valor_total_acervo()
+
+        elif opcao == "4":
+            return
+
+        else:
+            print("Opção inválida...")
+
+
+def quantidade_por_genero():
+    """Mostra a quantidade de títulos cadastrados por gênero."""
+    quantidade_genero = {genero: sum(1 for livro in livros if livro["genero"]== genero) for genero in generos_validos}
+    print("\n---QUANTIDADE POR GÊNERO---")
+    for genero, quantidade in quantidade_genero.items():
+        print(f"{genero}:{quantidade} título(s)")
+
+def valor_total_acervo():
+    """Tem como função calcular o valor de todos os livros do sebo"""
+   
+    valor_total = 0
+    for livro in livros:
+        valor_total += livro["preco"] * livro["quantidade"]
+
+    print("\n---VALOR TOTAL---")
+    print(f"Valor total: R$ {valor_total:.2f}")
+

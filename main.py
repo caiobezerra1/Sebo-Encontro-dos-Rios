@@ -6,7 +6,8 @@ from crud import (
     cadastrar_livros, 
     registrar_venda, 
     editar_livro,
-    excluir_livro)
+    excluir_livro,
+    relatorios)
 
 # Carrega o acervo de livros ao iniciar o programa
 carregar_livros()
@@ -57,7 +58,7 @@ while True:
     elif opcao == "6":
         excluir_livro()
     elif opcao == "7":
-        print("Relatório")
+        relatorios()
     elif opcao == "8":
         print("Obrigado por usar o Sistema Sebo Encontro dos Rios!...")
         break
