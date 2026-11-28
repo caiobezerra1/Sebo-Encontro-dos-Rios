@@ -1,11 +1,18 @@
-from crud import listar_acervo, pesquisar_livros, buscar_codigo, cadastrar_livros, registrar_venda, editar_livro
 from arquivo import carregar_livros
+from crud import (
+    listar_acervo, 
+    pesquisar_livros, 
+    buscar_codigo, 
+    cadastrar_livros, 
+    registrar_venda, 
+    editar_livro)
 
-#Carrega o acervo de livros ao iniciar o programa
+# Carrega o acervo de livros ao iniciar o programa
 carregar_livros()
 
-#Função para exibir o menu principal do sistema
+# Função para exibir o menu principal do sistema
 def menu_principal():
+    """Exibe o menu principal e retorna a opção escolhida."""
     print("\nSEBO\n")
     print("1 - Cadastrar livro")
     print("2 - Listar acervo")
@@ -17,6 +24,7 @@ def menu_principal():
     print("8 - Sair")
 
     opcao = input("\nEscolha uma opção: ").strip()
+    print()
     return opcao
 
 while True:
@@ -50,7 +58,7 @@ while True:
     elif opcao == "7":
         print("Relatório")
     elif opcao == "8":
-        print("Encerrar o sistema")
+        print("Obrigado por usar o Sistema Sebo Encontro dos Rios!...")
         break
     else:
         print("opção inválida...")
