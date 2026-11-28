@@ -68,14 +68,15 @@ def pesquisar_livros():
         if not pesquisa:
             print("Digite um titulo para pesquisar.")
             continue
-        encontrados = False
     
-        for livro in livros:
-            if pesquisa in livro["titulo"].lower():
-                exibir_dados_livro(livro)
-                encontrados = True
+        encontrados = [
+            livro for livro in livros
+            if pesquisa in livro["titulo"].lower()]
 
-        if not encontrados:
+        if encontrados:
+            for livro in encontrados: 
+                exibir_dados_livro(livro)
+        else:
             print("Nenhum livro encontrado")
 
         continuar = input("Deseja continuar?(S ou N): ").strip().lower()

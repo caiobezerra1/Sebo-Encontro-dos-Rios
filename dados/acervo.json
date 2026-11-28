@@ -6,7 +6,7 @@
         "isbn": "9788535910663",
         "genero": "Romance",
         "conservacao": "Bom",
-        "preco": 35.90,
+        "preco": 35.9,
         "quantidade": 5
     },
     {
@@ -16,7 +16,7 @@
         "isbn": "9786555528947",
         "genero": "Ficção",
         "conservacao": "Ótimo",
-        "preco": 25.00,
+        "preco": 25.0,
         "quantidade": 10
     },
     {
@@ -26,7 +26,7 @@
         "isbn": "9788594318787",
         "genero": "Ficção",
         "conservacao": "Regular",
-        "preco": 32.50,
+        "preco": 32.5,
         "quantidade": 7
     },
     {
@@ -36,7 +36,7 @@
         "isbn": "9788595081512",
         "genero": "Infantil",
         "conservacao": "Bom",
-        "preco": 28.00,
+        "preco": 28.0,
         "quantidade": 12
     },
     {
@@ -46,7 +46,7 @@
         "isbn": "9786555877915",
         "genero": "Romance",
         "conservacao": "Ótimo",
-        "preco": 20.00,
+        "preco": 20.0,
         "quantidade": 8
     },
     {
@@ -56,7 +56,7 @@
         "isbn": "9786550974213",
         "genero": "Outros",
         "conservacao": "Bom",
-        "preco": 30.00,
+        "preco": 30.0,
         "quantidade": 3
     },
     {
@@ -66,7 +66,7 @@
         "isbn": "9786555658118",
         "genero": "Ficção",
         "conservacao": "Regular",
-        "preco": 45.00,
+        "preco": 45.0,
         "quantidade": 6
     },
     {
@@ -76,7 +76,17 @@
         "isbn": "9788537802809",
         "genero": "Ficção",
         "conservacao": "Bom",
-        "preco": 35.00,
+        "preco": 35.0,
         "quantidade": 14
+    },
+    {
+        "codigo": 9,
+        "titulo": "1984",
+        "autor": "George Orwell",
+        "isbn": "9786555522266",
+        "genero": "Ficção",
+        "conservacao": "Bom",
+        "preco": 36.0,
+        "quantidade": 12
     }
 ]
