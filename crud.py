@@ -69,17 +69,15 @@ def pesquisar_livros():
             print("Digite um titulo para pesquisar.")
             continue
     
-        encontrados = [
-            livro for livro in livros
-            if pesquisa in livro["titulo"].lower()]
-            # Bug corrigido: a mensagem de livro não encontrado
-            # era exibida duas vezes por causa da duplicidade
-            # Correção: mantivemos apenas uma estrutura if/else
-        if encontrados:
-            for livro in encontrados: 
+        encontrados = False
+    
+        for livro in livros:
+            if pesquisa in livro["titulo"].lower():
                 exibir_dados_livro(livro)
-        else:
-            print("Nenhum livro encontrado")
+            encontrados = True
+
+        if not encontrados:
+         print("Nenhum livro encontrado")
 
         continuar = input("Deseja continuar?(S ou N): ").strip().lower()
         if continuar == "n":
@@ -318,3 +316,52 @@ def editar_livro():
     salvar_livros()
 
     print("Livro atualizado!")
+
+def excluir_livro():
+    "Tem como função exluir um livro do acervo junto da confirmação"
+    print("\n---EXCLUIR LIVRO---")
+    print("1. Buscar livro pelo título")
+    print("2. Buscar livro pelo código")
+
+    opcao = input("Escolha uma opção: ").strip()
+
+    if opcao == "1":
+        pesquisar_livros()
+
+    elif opcao == "2":
+        buscar_codigo()
+
+    else:
+        print("Opção inválida.")
+        return
+
+    codigo = input("Digite o código do livro que deseja excluir").strip()
+
+    livro_encontrado = None
+
+    for livro in livros:
+        if str(livro["codigo"]) == codigo:
+            livro_encontrado = livro
+            break
+    if livro_encontrado is None:
+        print("Livro não encontrado")
+        return
+
+    exibir_dados_livro(livro_encontrado)
+
+    confirmacao = input("Tem certeza que quer excluir esse livro? (S ou N?: ): ").strip().lower()
+
+    if confirmacao == "s":
+        livros.remove(livro_encontrado)
+        isbns_cadastrados.discard(livro_encontrado["isbn"])
+
+        salvar_livros()
+
+        print("Livro excluído.")
+
+    elif confirmacao == "n":
+        print("Procedimento cancelado...")
+
+    else:
+        print("Opção Inválida.")
+        return

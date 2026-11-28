@@ -5,7 +5,8 @@ from crud import (
     buscar_codigo, 
     cadastrar_livros, 
     registrar_venda, 
-    editar_livro)
+    editar_livro,
+    excluir_livro)
 
 # Carrega o acervo de livros ao iniciar o programa
 carregar_livros()
@@ -54,7 +55,7 @@ while True:
     elif opcao == "5":
         registrar_venda()
     elif opcao == "6":
-        print("Excluir livro")
+        excluir_livro()
     elif opcao == "7":
         print("Relatório")
     elif opcao == "8":

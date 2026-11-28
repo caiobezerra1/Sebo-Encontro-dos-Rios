@@ -50,16 +50,6 @@
         "quantidade": 8
     },
     {
-        "codigo": 6,
-        "titulo": "O príncipe",
-        "autor": "Nicolau Maquiavel",
-        "isbn": "9786550974213",
-        "genero": "Outros",
-        "conservacao": "Bom",
-        "preco": 30.0,
-        "quantidade": 3
-    },
-    {
         "codigo": 7,
         "titulo": "O código Da Vinci",
         "autor": "Dan Brown",
